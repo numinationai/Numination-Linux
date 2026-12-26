@@ -3873,7 +3873,7 @@ class _CoderChatScreenState extends ConsumerState<CoderChatScreen> {
         constraints: const BoxConstraints(maxWidth: 560),
         child: Padding(
           padding: const EdgeInsets.all(18),
-          child: __CoderPreviewCard(
+          child: _CoderPreviewCard(
             ready: previewState.ready,
             openingPreview: _openingPreview,
             message: previewState.message,
