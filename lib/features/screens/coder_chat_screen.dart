@@ -5414,7 +5414,6 @@ class _CoderCheckerboardPainter extends CustomPainter {
 
 class _CoderPreviewCard extends StatelessWidget {
   const _CoderPreviewCard({
-    super.key,
     required this.ready,
     required this.onOpen,
     this.openingPreview = false,
