@@ -247,7 +247,9 @@ jobs:
             --output appimage
 
           test -s "$OUTPUT"
-          echo "AppImage created: $OUTPUT ($(du -h "$OUTPUT" | cut -f1))"
+          test -x "$OUTPUT"
+          file "$OUTPUT" | grep -q "ELF"
+          echo "AppImage created and ELF header verified: $OUTPUT ($(du -h "$OUTPUT" | cut -f1))"
 
       - name: Sign AppImage with GPG
         env:
@@ -314,6 +316,22 @@ jobs:
             build/linux/package/SHA256SUMS-linux.txt
           if-no-files-found: error
           retention-days: 30
+
+      - name: Download Linux artifact for integrity check
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: Numination-linux
+          path: build/linux/artifact-verification
+
+      - name: Verify downloaded Linux AppImage
+        run: |
+          set -euo pipefail
+          cd build/linux/artifact-verification
+          test -s Numination-x86_64.AppImage
+          test -s SHA256SUMS-linux.txt
+          test -x Numination-x86_64.AppImage
+          file Numination-x86_64.AppImage | grep -q "ELF"
+          sha256sum -c SHA256SUMS-linux.txt
 
   publish-release:
     name: Publish Linux release
