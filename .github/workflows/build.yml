@@ -329,6 +329,8 @@ jobs:
           cd build/linux/artifact-verification
           test -s Numination-x86_64.AppImage
           test -s SHA256SUMS-linux.txt
+          # GitHub Actions artifacts do not preserve executable permissions.
+          chmod +x Numination-x86_64.AppImage
           test -x Numination-x86_64.AppImage
           file Numination-x86_64.AppImage | grep -q "ELF"
           sha256sum -c SHA256SUMS-linux.txt
